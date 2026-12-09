@@ -625,6 +625,17 @@ export class TranscriptionWebSocketServer {
 }
 
 // ---------------------------------------------------------------------------
+// Module-level singleton — shared between server.ts and Route Handlers
+// ---------------------------------------------------------------------------
+
+/**
+ * Single shared instance used by the custom server and the stop Route Handler.
+ * The stop handler calls `wsServerInstance.flushMeeting(meetingId)` to wait
+ * for final STT segments before note generation (Requirement 4.1).
+ */
+export const wsServerInstance = new TranscriptionWebSocketServer()
+
+// ---------------------------------------------------------------------------
 // Default STT WebSocket factory (uses the `ws` library)
 // ---------------------------------------------------------------------------
 
