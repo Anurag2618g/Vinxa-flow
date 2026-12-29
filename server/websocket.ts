@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * TranscriptionWebSocketServer (Requirements 7.5, 7.6, 2.2, 4.1)
  *
